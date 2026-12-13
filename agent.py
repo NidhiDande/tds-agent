@@ -97,10 +97,7 @@ async def handle(key, ev):
     elif decision.upper().startswith("SEND:"):
         text = decision[5:].strip()
         if text:
-            if key == "bot":
-                await tg.send_message(BOT, text)
-            else:
-                await ev.reply(text)
+            await msg.reply(text)          # bot asks for a REPLY to its message
             recent[key].append(f"ME: {text}"); actions[key].append(now)
 
 @tg.on(events.NewMessage(from_users=BOT))
