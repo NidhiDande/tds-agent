@@ -1,17 +1,24 @@
 name: tds-agent
 on:
   schedule:
-    - cron: "0 */5 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch: {}
+permissions:
+  actions: write
+  contents: read
 concurrency:
   group: tds-agent
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+      - name: Queue the next run
+        run: gh workflow run agent.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
