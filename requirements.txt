@@ -1,2 +1,7 @@
 telethon
 openai
+httpx
+numpy
+pandas
+requests
+beautifulsoup4
